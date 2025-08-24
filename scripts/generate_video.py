@@ -379,19 +379,20 @@ def create_animated_chunk_clip(text_chunk, start_time, end_time, video_width, vi
         text_clip = TextClip(
             text_chunk,
             fontsize=dynamic_font_size,
-            color='white',  # Main font color
+            color='black',  # Main font color
             font="poppins-Bold",
             stroke_width=4,
             stroke_color='black',  # Black stroke (outline)
             method="caption",
             size=(max_text_width, None),
             align='center'
+            
         )
     except Exception:
         text_clip = TextClip(
             text_chunk,
             fontsize=dynamic_font_size,
-            color='white',  # Fallback uses white font
+            color='black',  # Fallback uses white font
             stroke_width=4,
             stroke_color='black',
             bg_color='rgba(255,255,0,0.8)',
