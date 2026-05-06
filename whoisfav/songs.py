@@ -3,7 +3,7 @@ import requests
 import time
 
 # Config
-CLIENT_ID = '2603e54a'  # Your Jamendo client_id
+CLIENT_ID = os.getenv('JAMENDO_CLIENT_ID', 'YOUR_CLIENT_ID_HERE')  # Your Jamendo client_id
 BASE_API_URL = 'https://api.jamendo.com/v3.0/tracks'
 AUDIO_DIR = 'audio'
 RECORD_FILE = os.path.join(AUDIO_DIR, 'downloaded_audio_ids.txt')

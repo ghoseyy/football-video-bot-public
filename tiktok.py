@@ -6,8 +6,8 @@ import base64
 import json
 
 # TikTok App Credentials
-CLIENT_KEY = "aw4c278kwm37lrdv"
-CLIENT_SECRET = "hNg25cRxeQVt3Of6PG3pE85m1qraahAX"
+CLIENT_KEY = os.getenv('TIKTOK_CLIENT_KEY', 'YOUR_CLIENT_KEY_HERE')
+CLIENT_SECRET = os.getenv('TIKTOK_CLIENT_SECRET', 'YOUR_CLIENT_SECRET_HERE')
 REDIRECT_URI = "http://localhost:3455/callback/"  # must be whitelisted in TikTok developer portal
 
 # Generate PKCE values

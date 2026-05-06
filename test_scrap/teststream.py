@@ -6,9 +6,10 @@ from PyQt6.QtWebEngineWidgets import QWebEngineView
 from PyQt6.QtCore import QTimer
 from PyQt6.QtGui import QImage
 
+import os
 # Your YouTube RTMP stream details
 STREAM_URL = "rtmp://a.rtmp.youtube.com/live2"
-STREAM_KEY = "a5y5-5707-hbs2-z0t1-1570"  # Replace with your actual stream key
+STREAM_KEY = os.getenv('YOUTUBE_STREAM_KEY', 'YOUR_STREAM_KEY_HERE')  # Replace with your actual stream key
 RTMP_URL = f"{STREAM_URL}/{STREAM_KEY}"
 
 # The HTML content you want to display and stream

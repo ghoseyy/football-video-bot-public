@@ -17,7 +17,7 @@ CLIENT_SECRET_FILE = 'client_secret.json'
 video_football = os.path.join('scripts', 'token_football.pickle')
 football_video = 'outputs'
 DESCRIPTIONS_FOLDER = 'captions'
-footballbyte = 'UCBXwIbILRU0pvHe32I-A-Ew'
+footballbyte = os.getenv('YOUTUBE_CHANNEL_ID', 'YOUR_CHANNEL_ID_HERE')
 
 def authenticate_youtube(client_secret_file, token_pickle_file):
     logging.info(f"Authenticating using: {token_pickle_file}")
