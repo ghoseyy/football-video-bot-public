@@ -38,7 +38,7 @@ pip install -r requirements.txt
 ### Step 4: Run the Bot
 Execute the main application script:
 ```bash
-python3 app.py
+python3 main.py
 ```
 This will:
 1. **Download Music**: Fetch a trending track from Jamendo.

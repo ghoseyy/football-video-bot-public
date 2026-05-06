@@ -54,7 +54,7 @@ Automate the creation and uploading of football-related videos to YouTube. This 
 To start the automated process, simply run:
 
 ```bash
-python3 app.py
+python3 main.py
 ```
 
 ## Contributing
