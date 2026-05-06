@@ -1,2 +1,31 @@
+# Environments
 .venv/
 venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and Tokens
+client_secret.json
+*.pickle
+.env
+
+# Project specific
+outputs/
+audio/
+captions/
+stream/
+alignment/
+assets/
+football_logos/
+overlay/
+test_scrap/
+test.txt
