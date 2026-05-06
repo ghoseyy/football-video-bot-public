@@ -5,7 +5,7 @@ import subprocess
 scripts = [
     "generate_video.py",
     "upload.py",
-    "facebook.py"
+    # "facebook.py"
 ]
 
 # Change to the root directory before running the scripts
