@@ -10,7 +10,6 @@ This guide walks you through creating a football highlight video using the **Foo
 2. The image must be in one of the following aspect ratios:
    - **4:5** (portrait)  
    - **9:16** (vertical video for Stories/Reels)
-3. If the original image has a different ratio, crop or resize it using any image editor (e.g., GIMP, Photoshop, or the macOS Preview app). Export the final file **without any watermarks** and **without emojis**.
 
 ---
 
@@ -44,14 +43,11 @@ Create or edit the caption file at `data/captions/script.txt`. This file contain
 Example `script.txt`:
 
 ```
-00:00:00,Hello fans! Welcome to today’s match recap.
-00:00:05,Goal by Player X at the 23rd minute.
-00:00:10,Half‑time analysis.
-00:00:15,Final score: 2‑1.
+Hello fans! Welcome to today’s match recap.
+Goal by Player X at the 23rd minute.
+Half‑time analysis.
+Final score: 2‑1.
 ```
-
-Each line follows the format `hh:mm:ss,Caption text`. Adjust the timestamps to match the length of your audio track.
-
 ---
 
 ## 5. Run the Bot
