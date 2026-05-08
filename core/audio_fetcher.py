@@ -80,7 +80,7 @@ def main():
                 print(f"⏭️ Track {track_id} already downloaded. Skipping...")
                 continue
 
-            audio_url = track.get('data/audio')
+            audio_url = track.get('audio')
             if not audio_url:
                 print(f"⚠️ No audio URL for track {track_id}. Skipping...")
                 continue

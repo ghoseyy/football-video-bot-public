@@ -32,8 +32,8 @@ pip install -r requirements.txt
 3. Place your `client_secret.json` (from Google Cloud Console) in the root directory.
 
 ### Step 3: Prepare Your Assets
-- Place your source videos in the `overlay/` or `stream/` folders as needed by the scripts.
-- Ensure you have a `captions/` folder with text files for video descriptions.
+- Place your source images/videos in `data/inputs/`.
+- Ensure you have a title/description script in `data/captions/script.txt`.
 
 ### Step 4: Run the Bot
 Execute the main application script:
@@ -41,30 +41,32 @@ Execute the main application script:
 python3 main.py
 ```
 This will:
-1. **Download Music**: Fetch a trending track from Jamendo.
-2. **Edit Video**: Combine video assets with music and overlays.
-3. **Upload**: Push the final video to your YouTube channel.
+1. **Download Music**: Fetch a trending track from Jamendo via `core/audio_fetcher.py`.
+2. **Edit Video**: Combine assets from `data/inputs/` with music via `core/video_editor.py`.
+3. **Upload**: Push the final video from `data/outputs/` to YouTube via `core/youtube_uploader.py`.
 
 ---
 
-## 📂 Understanding the Scripts
+## 📂 Understanding the Core Scripts
 
-### 1. `songs.py` (The DJ)
-Uses the Jamendo API to find and download copyright-free music. It keeps track of downloaded IDs in `audio/downloaded_audio_ids.txt` to avoid duplicates.
+### 1. `audio_fetcher.py` (The DJ)
+Located in `core/`. Uses the Jamendo API to find and download copyright-free music. It keeps track of downloaded IDs in `data/audio/downloaded_audio_ids.txt` to avoid duplicates.
 
-### 2. `edit.py` (The Editor)
-The heavy lifter. Uses `moviepy` and `ffmpeg` to:
-- Resize videos to 9:16 (Shorts/TikTok format).
-- Add text overlays or watermarks.
-- Sync audio with the video duration.
+### 2. `video_editor.py` (The Editor)
+Located in `core/`. Uses `moviepy` and `FFmpeg` to:
+- Convert images to video or process existing clips.
+- Merge audio and video.
+- Manage output storage in `data/outputs/`.
 
-### 3. `upload.py` (The Agent)
-Handles the OAuth2 flow with Google. On the first run, it will open a browser window for you to sign in. After that, it saves a `token_football.pickle` for future automated runs.
+### 3. `youtube_uploader.py` (The Agent)
+Located in `core/`. Handles the OAuth2 flow with Google. On the first run, it will open a browser window for you to sign in. After that, it saves a `token_football.pickle` in the root directory for future automated runs.
 
 ---
 
-## 🧪 Advanced: Live Streaming
-If you want to try live streaming data/overlays to YouTube, check out `test_scrap/teststream.py`. It uses `PyQt6` to render a web page and stream it in real-time via FFmpeg.
+## 🧪 Advanced: Experiments
+If you want to try live streaming data/overlays to YouTube or use advanced generation scripts, check out the `experiments/` folder:
+- `experiments/live_streamer.py`: RTMP streaming logic.
+- `experiments/web_scraper.py`: Captures a web page and streams it via FFmpeg.
 
 ---
 
