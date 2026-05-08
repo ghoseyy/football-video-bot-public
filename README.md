@@ -25,8 +25,8 @@ Automate the creation and uploading of football-related videos to YouTube. This 
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/ghoseyy/football_video_bot.git
-   cd football_video_bot
+   git clone https://github.com/ghoseyy/football-video-bot-public.git
+   cd football-video-bot-public
    ```
 
 2. **Set up a virtual environment**:

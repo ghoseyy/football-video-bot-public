@@ -16,8 +16,8 @@ Before you start, ensure you have the following installed:
 
 ### Step 1: Clone and Setup
 ```bash
-git clone https://github.com/ghoseyy/football_video_bot.git
-cd football_video_bot
+git clone https://github.com/ghoseyy/football-video-bot-public.git
+cd football-video-bot-public  
 python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
