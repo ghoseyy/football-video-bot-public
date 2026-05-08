@@ -15,6 +15,7 @@ Automate the creation and uploading of football-related videos to YouTube. This 
 - `core/`: Contains the core logic scripts:
   - `audio_fetcher.py`: Handles audio/song processing.
   - `video_editor.py`: Manages video editing and overlays.
+  - `generate_video.py`: Generates the video from the audio and images.
   - `youtube_uploader.py`: Handles YouTube authentication and video uploading.
 - `integrations/`: Support for other platforms like Facebook and TikTok.
 - `data/`: Centralized storage for inputs, outputs, audio, and captions.

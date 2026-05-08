@@ -32,12 +32,12 @@ def download_audio(url, save_path, max_retries=5):
             with open(save_path, 'wb') as f:
                 for chunk in response.iter_content(chunk_size=8192):
                     f.write(chunk)
-            print(f"✅ Downloaded audio: {save_path}")
+            print(f"Downloaded audio: {save_path}")
             return True
         except requests.RequestException as e:
-            print(f"⚠️ Attempt {attempt + 1} failed: {e}")
+            print(f"Attempt {attempt + 1} failed: {e}")
             time.sleep(2 ** attempt)
-    print(f"❌ Failed to download audio after {max_retries} attempts.")
+    print(f"Failed to download audio after {max_retries} attempts.")
     return False
 
 def fetch_tracks(client_id, limit=50, offset=0):
@@ -56,7 +56,7 @@ def fetch_tracks(client_id, limit=50, offset=0):
         print(f"🔎 API returned {len(data.get('results', []))} tracks at offset {offset}.")
         return data.get('results', [])
     except requests.RequestException as e:
-        print(f"❌ Failed to fetch tracks: {e}")
+        print(f" Failed to fetch tracks: {e}")
         return []
 
 def main():
@@ -71,35 +71,35 @@ def main():
     while not new_track_downloaded:
         tracks = fetch_tracks(CLIENT_ID, limit=limit, offset=offset)
         if not tracks:
-            print("⚠️ No more tracks found or API limit reached.")
+            print("No more tracks found or API limit reached.")
             break
 
         for track in tracks:
             track_id = str(track['id'])
             if track_id in downloaded_ids:
-                print(f"⏭️ Track {track_id} already downloaded. Skipping...")
+                print(f"Track {track_id} already downloaded. Skipping...")
                 continue
 
             audio_url = track.get('audio')
             if not audio_url:
-                print(f"⚠️ No audio URL for track {track_id}. Skipping...")
+                print(f"No audio URL for track {track_id}. Skipping...")
                 continue
 
             save_path = os.path.join(AUDIO_DIR, AUDIO_FILE_NAME)
 
-            print(f"📝 Saving audio to: {save_path}")
-            print(f"🔗 Audio URL: {audio_url}")
+            print(f"Saving audio to: {save_path}")
+            print(f"Audio URL: {audio_url}")
 
             if download_audio(audio_url, save_path):
                 save_audio_id(track_id, RECORD_FILE)
-                print("✅ Downloaded one new track as 'audio.mp3'. Stopping for now.")
+                print("Downloaded one new track as 'audio.mp3'. Stopping for now.")
                 new_track_downloaded = True
                 break
 
         offset += limit
 
     if not new_track_downloaded:
-        print("❌ No new tracks found to download.")
+        print(" No new tracks found to download.")
 
 if __name__ == "__main__":
     main()

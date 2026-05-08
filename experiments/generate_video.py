@@ -37,8 +37,8 @@
 #     lines = caption.strip().split('\n')
 #     if not lines or all(not line.strip() for line in lines):
 #         raise ValueError("[✗] Caption file is empty or invalid.")
-#     headline = lines[0].replace("🚨", "").replace("𝐁𝐑𝐄𝐀𝐊𝐈𝐍𝐆:", "BREAKING NEWS:")
-#     rest = "\n".join(lines[1:]).replace("❌", "-")
+#     headline = lines[0].replace("", "").replace("𝐁𝐑𝐄𝐀𝐊𝐈𝐍𝐆:", "BREAKING NEWS:")
+#     rest = "\n".join(lines[1:]).replace("", "-")
 #     return f"{headline.strip()}\n{rest.strip()}"
 
 # def generate_voiceover(script_text, out_path="data/audio/voice.wav"):
@@ -280,8 +280,8 @@ def format_caption(caption):
     lines = caption.strip().split('\n')
     if not lines or all(not line.strip() for line in lines):
         raise ValueError("[✗] Caption file is empty or invalid.")
-    headline = lines[0].replace("🚨", "").replace("𝐁𝐑𝐄𝐀𝐊𝐈𝐍𝐆:", "BREAKING NEWS:")
-    rest = "\n".join(lines[1:]).replace("❌", "-")
+    headline = lines[0].replace("", "").replace("𝐁𝐑𝐄𝐀𝐊𝐈𝐍𝐆:", "BREAKING NEWS:")
+    rest = "\n".join(lines[1:]).replace("", "-")
     return f"{headline.strip()}\n{rest.strip()}"
 
 def generate_voiceover(script_text, out_path="data/audio/voice.wav"):

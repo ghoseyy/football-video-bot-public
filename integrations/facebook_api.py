@@ -14,17 +14,17 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 def read_caption(caption_path):
     if not os.path.exists(caption_path):
-        logging.error(f"❌ Caption file not found: {caption_path}")
+        logging.error(f"Caption file not found: {caption_path}")
         return None
     with open(caption_path, 'r', encoding='utf-8') as f:
         caption = f.read().strip()
-        logging.info(f"📄 Caption read: {caption[:60]}{'...' if len(caption) > 60 else ''}")
+        logging.info(f"Caption read: {caption[:60]}{'...' if len(caption) > 60 else ''}")
         return caption
 
 def upload_video_to_facebook(video_path, caption):
     url = f"https://graph-video.facebook.com/v19.0/{PAGE_ID}/videos"
 
-    logging.info(f"🚀 Uploading video: {video_path}")
+    logging.info(f"Uploading video: {video_path}")
 
     try:
         with open(video_path, 'rb') as video_file:
@@ -42,12 +42,12 @@ def upload_video_to_facebook(video_path, caption):
 
         if response.status_code == 200:
             video_id = response.json().get("id")
-            logging.info(f"✅ Video uploaded successfully! Video ID: {video_id}")
+            logging.info(f"Video uploaded successfully! Video ID: {video_id}")
         else:
-            logging.error(f"❌ Upload failed with code {response.status_code}: {response.text}")
+            logging.error(f"Upload failed with code {response.status_code}: {response.text}")
 
     except Exception as e:
-        logging.error(f"❌ Exception occurred during upload: {e}")
+        logging.error(f"Exception occurred during upload: {e}")
 
 def main():
     caption_path = os.path.join(CAPTION_FILE)

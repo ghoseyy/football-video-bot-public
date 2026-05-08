@@ -4,7 +4,8 @@ import subprocess
 
 # List of core Python scripts to be executed in order
 core_scripts = [
-    "audio_fetcher.py",
+    # "audio_fetcher.py",
+    # "video_editor.py",
     "video_editor.py",
     "youtube_uploader.py"
 ]

@@ -116,4 +116,4 @@ if __name__ == "__main__":
         open_id = tokens['data']['open_id']
         upload_video(access_token, open_id)
     else:
-        print("❌ Failed to authenticate or missing data:", tokens)
+        print("Failed to authenticate or missing data:", tokens)
